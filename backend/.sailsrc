@@ -1,0 +1,9 @@
+{
+  "moduleFileExtensions": ["js", "ts", "json"],
+  "hooks": {
+    "grunt": false,
+    "orm": false,
+    "sockets": false,
+    "pubsub": false
+  }
+}

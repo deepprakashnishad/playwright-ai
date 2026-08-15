@@ -1,0 +1,10 @@
+{
+  "watch": ["api", "config", "db", "src"],
+  "ext": "ts,js,json",
+  "exec": "ts-node app.ts",
+  "ignore": [
+    "**/*.test.ts",
+    "**/*.spec.ts",
+    "dist/"
+  ]
+}

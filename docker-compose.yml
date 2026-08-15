@@ -1,0 +1,31 @@
+# Docker Compose — Local Development Infrastructure
+#
+# Provides: PostgreSQL (development only)
+#
+# Start:  docker compose up -d
+# Stop:   docker compose down
+# Reset:  docker compose down -v   (destroys data volume — use with caution)
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: playwright-ai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ai_testing
+      POSTGRES_USER: testing
+      POSTGRES_PASSWORD: testing
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U testing -d ai_testing"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres_data:
+    name: playwright-ai-postgres-data

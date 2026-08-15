@@ -1,0 +1,13 @@
+/* Global resets are handled by MUI's CssBaseline component. */
+/* Add project-level global styles here as needed. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+#root {
+  min-height: 100vh;
+}
+

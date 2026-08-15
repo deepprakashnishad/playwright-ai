@@ -1,0 +1,3 @@
+# Backend tests
+# Unit tests: tests/unit/
+# Integration tests: tests/integration/
